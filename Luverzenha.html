@@ -1,0 +1,554 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Luverzenha</title>
+<meta name="claude:search" content="Luverzenha é o site de humor da equipe de robótica Luver Control, FRC Team 10298, de Lucas do Rio Verde (MT). Visual escuro com destaque em âmbar, como o site oficial da equipe. No logo, a palavra Control aparece riscada como pichação. Tem televisões para vídeos, os 12 integrantes num carrossel com descrições de brincadeira e uma caixinha de sugestões com recados em post-its. Também serve como mural de memes do time.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600;700&family=Permanent+Marker&display=swap">
+<style>
+/* Layout: mesmo esqueleto do site oficial (menu fixo, capa grande, seções numeradas 01 a 04, cartões de dados, linha do tempo, carrossel de integrantes), em fundo #090909 com destaque âmbar e piadas por cima. */
+:root {
+  color-scheme: dark;
+  --bg: #090909;
+  --surface: #151515;
+  --surface-2: #1d1d1d;
+  --line: #2c2c2c;
+  --ink: #f4f3ee;
+  --muted: #a8a8a2;
+  --accent: #ffc21a;
+  --accent-ink: #090909;
+  --coral: #ff7a63;
+  --mint: #6fe3b8;
+  --lilac: #bfaeff;
+  --font-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-hand: "Permanent Marker", "Comic Sans MS", cursive;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 30; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; margin: 0; text-wrap: balance; line-height: .95; letter-spacing: .01em; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* menu */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 31; background: rgba(9,9,9,.94); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; flex-wrap: wrap; }
+.brand { font-family: var(--font-display); font-size: 1.6rem; letter-spacing: .06em; text-decoration: none; line-height: 1; display: flex; align-items: baseline; gap: 8px; }
+.brand span { font-weight: 700; }
+.brand b { font-weight: 800; }
+.brand em { font-family: var(--font-hand); font-style: normal; color: var(--accent); font-size: 1.05rem; letter-spacing: 0; transform: rotate(-4deg); display: inline-block; }
+.menu { display: flex; gap: 6px 22px; flex-wrap: wrap; font-weight: 700; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; }
+.menu a { text-decoration: none; color: var(--muted); padding: 4px 0; }
+.menu a:hover { color: var(--accent); }
+
+/* ticker */
+.ticker { background: var(--accent); color: var(--accent-ink); overflow: hidden; white-space: nowrap; font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+.ticker-track { display: inline-flex; gap: 44px; padding: 8px 0; animation: run 40s linear infinite; }
+.ticker-track span::before { content: "\2192"; margin-right: 14px; }
+@keyframes run { to { transform: translateX(-50%); } }
+
+/* capa */
+.hero .wrap { padding-block: 56px 72px; display: grid; gap: 36px; grid-template-columns: minmax(0, 1fr); align-items: center; }
+@media (min-width: 900px) { .hero .wrap { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
+.kicker { font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: .8rem; color: var(--accent); margin-bottom: 18px; }
+.hero h1 { font-size: clamp(3.4rem, 11vw, 7.4rem); margin-bottom: 22px; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.lead { max-width: 33em; color: var(--muted); font-size: 1.12rem; }
+.lead strong { color: var(--ink); font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn {
+  font: inherit; font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; letter-spacing: .1em; text-transform: uppercase;
+  cursor: pointer; text-decoration: none; display: inline-block;
+  background: var(--accent); color: var(--accent-ink); border: 2px solid var(--accent); border-radius: 4px; padding: 11px 22px;
+}
+.btn:hover { background: transparent; color: var(--accent); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn[disabled] { opacity: .55; cursor: progress; }
+.panic-out { margin-top: 18px; min-height: 3.2em; font-family: var(--font-hand); font-size: 1.2rem; color: var(--accent); max-width: 30em; }
+.robot { width: 100%; max-width: 460px; justify-self: center; height: auto; }
+.robot .r-line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.robot .r-fill { fill: var(--surface-2); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.robot .r-acc { fill: var(--accent); stroke: var(--bg); stroke-width: 3; stroke-linejoin: round; }
+.robot .r-wheel { fill: var(--bg); stroke: var(--ink); stroke-width: 4; }
+.robot text { font-family: var(--font-display); font-weight: 800; fill: var(--accent-ink); letter-spacing: .08em; }
+.robot .r-cap { font-family: var(--font-hand); fill: var(--muted); font-weight: 400; letter-spacing: 0; }
+
+/* seções */
+section { padding-block: 72px 0; border-top: 1px solid var(--line); margin-top: 72px; }
+.sec-head { display: grid; gap: 14px; margin-bottom: 34px; max-width: 46em; }
+.label { font-weight: 700; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+.label span { color: var(--muted); margin-right: 10px; }
+.sec-head h2 { font-size: clamp(2.3rem, 7vw, 4rem); }
+.sec-head p { color: var(--muted); }
+.grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; min-width: 0; }
+
+/* vídeos */
+.tv { padding: 12px 12px 18px; display: grid; gap: 12px; align-content: start; }
+.screen {
+  aspect-ratio: 16 / 10; border-radius: 4px; overflow: hidden; position: relative; display: grid; place-items: center; text-align: center; padding: 10px;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 2px, transparent 2px 5px), #050505;
+  border: 1px solid var(--line); color: var(--ink);
+}
+.screen .nosig { font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; letter-spacing: .12em; }
+.screen small { display: block; font-family: var(--font-body); font-weight: 600; font-size: .78rem; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
+.screen video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
+.tv h3 { font-size: 1.35rem; padding-inline: 4px; }
+.tv p { color: var(--muted); font-size: .95rem; padding-inline: 4px; }
+.tv .row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; padding-inline: 4px; }
+.tv .row .btn { font-size: .9rem; padding: 7px 14px; }
+.tv .row a.lnk { font-weight: 700; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.tv input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.note-small { color: var(--muted); font-size: .92rem; margin-top: 20px; max-width: 48em; }
+
+/* pichação: risco de spray em cima do CONTROL, com a palavra zenha escrita à mão ao lado */
+.brand b { position: relative; display: inline-block; }
+.brand b::after {
+  content: ""; position: absolute; left: -7%; right: -9%; top: 28%; height: .62em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 20' preserveAspectRatio='none'%3E%3Cpath d='M2 13 C 22 4, 42 17, 64 9 S 100 5, 118 9' fill='none' stroke='%23ff7a63' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M5 16 C 32 9, 62 18, 114 7' fill='none' stroke='%23ff7a63' stroke-width='1.6' stroke-linecap='round' opacity='.65'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  transform: rotate(-5deg); pointer-events: none;
+}
+
+/* integrantes */
+.car-bar { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+.car-bar span { color: var(--muted); font-weight: 600; font-size: .9rem; }
+.car-btns { display: flex; gap: 8px; }
+.car-btns .btn { padding: 7px 16px; font-size: .9rem; }
+.roster { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; scrollbar-color: var(--line) transparent; }
+.roster:focus-visible { outline-offset: 2px; }
+.member { flex: 0 0 min(300px, 82%); scroll-snap-align: start; padding: 22px; display: grid; gap: 14px; align-content: start; }
+.avatar {
+  width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 800; font-size: 2.6rem; color: var(--accent-ink);
+  background: var(--c, var(--accent)); border: 4px solid #fff; box-shadow: 0 0 0 1px var(--line);
+}
+.member h3 { font-size: 1.7rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-weight: 700; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 99px; padding: 3px 10px; color: var(--muted); }
+.member .desc { color: var(--ink); font-size: .98rem; }
+.power { border-top: 1px dashed var(--line); padding-top: 10px; font-family: var(--font-hand); color: var(--accent); font-size: 1.02rem; line-height: 1.3; }
+.power b { display: block; font-family: var(--font-body); font-weight: 700; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+
+/* caixinha */
+.box-wrap { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 880px) { .box-wrap { grid-template-columns: minmax(0, 390px) minmax(0, 1fr); } }
+.urna { overflow: hidden; }
+.urna .slot { background: var(--accent); color: var(--accent-ink); padding: 14px 20px; display: flex; align-items: center; gap: 14px; }
+.urna .slot b { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; letter-spacing: .12em; text-transform: uppercase; }
+.urna .slot i { flex: 1; height: 10px; background: var(--accent-ink); border-radius: 99px; }
+form { display: grid; gap: 14px; padding: 20px; }
+label { display: grid; gap: 6px; font-weight: 700; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+input[type=text], select, textarea {
+  font: inherit; font-size: 1rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; width: 100%;
+}
+textarea { min-height: 120px; resize: vertical; }
+.count { justify-self: end; letter-spacing: .04em; }
+.msg { min-height: 1.4em; font-weight: 600; font-size: .92rem; color: var(--mint); }
+.msg.err { color: var(--coral); }
+.list-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; margin-bottom: 16px; }
+.list-head h3 { font-size: 1.9rem; }
+.list-head span { color: var(--muted); font-weight: 600; font-size: .9rem; }
+.notes { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); padding: 6px 4px 18px; }
+.postit { background: var(--accent); color: var(--accent-ink); padding: 16px 16px 12px; min-width: 0; border-radius: 3px; box-shadow: 0 8px 18px rgba(0,0,0,.5); display: grid; gap: 10px; align-content: start; }
+.postit.c-reclamacao { background: var(--coral); }
+.postit.c-elogio { background: var(--mint); }
+.postit.c-meme { background: var(--lilac); }
+.postit:nth-child(3n+1) { transform: rotate(-1.3deg); }
+.postit:nth-child(3n+2) { transform: rotate(1deg); }
+.postit:nth-child(3n) { transform: rotate(-.4deg); }
+.postit .cat { font-weight: 700; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
+.postit .body { font-family: var(--font-hand); font-size: 1.1rem; line-height: 1.35; overflow-wrap: anywhere; }
+.postit .by { font-size: .8rem; font-weight: 700; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.postit .del { font: inherit; font-size: .72rem; font-weight: 700; background: transparent; border: 1.5px solid var(--accent-ink); border-radius: 4px; color: var(--accent-ink); cursor: pointer; padding: 2px 8px; }
+.empty { border: 1px dashed var(--line); border-radius: 6px; padding: 28px; text-align: center; color: var(--muted); }
+
+footer { margin-top: 96px; border-top: 1px solid var(--line); background: var(--surface); }
+footer .wrap { padding-block: 32px; display: grid; gap: 8px; color: var(--muted); font-size: .92rem; }
+footer .brand { color: var(--ink); font-size: 1.4rem; }
+footer a { color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+}
+</style>
+
+<nav class="nav" aria-label="Menu">
+  <div class="wrap">
+    <a class="brand" href="#topo"><span>LUVER</span><b>CONTROL</b><em>zenha</em></a>
+    <div class="menu">
+      <a href="#videos">Vídeos</a>
+      <a href="#integrantes">Integrantes</a>
+      <a href="#caixinha">Caixinha</a>
+    </div>
+  </div>
+</nav>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Aviso: o robô pesa até 56 kg e a desculpa pesa mais</span><span>Reunião que podia ser um áudio em andamento</span><span>Ninguém sabe quem mexeu na bateria</span><span>Precisão sob pressão, imprecisão sob prazo</span><span>O Wi-Fi está bem, o problema é o ping</span>
+    <span>Aviso: o robô pesa até 56 kg e a desculpa pesa mais</span><span>Reunião que podia ser um áudio em andamento</span><span>Ninguém sabe quem mexeu na bateria</span><span>Precisão sob pressão, imprecisão sob prazo</span><span>O Wi-Fi está bem, o problema é o ping</span>
+  </div>
+</div>
+
+<header class="hero" id="topo">
+  <div class="wrap">
+    <div>
+      <p class="kicker">FRC Team 10298 · Lucas do Rio Verde, MT · Versão sem compromisso</p>
+      <h1>Luverzenha: <em>imprecisão</em> sob pressão.</h1>
+      <p class="lead">O lado dos bastidores da <strong>Luver Control</strong>, a equipe de robótica que leva o interior de Mato Grosso para a competição. Aqui tem vídeo, tem elenco e tem uma caixinha para você reclamar do robô com educação.</p>
+      <div class="actions">
+        <a class="btn" href="#caixinha">Mandar sugestão</a>
+        <a class="btn ghost" href="#integrantes">Ver a equipe</a>
+        <button class="btn ghost" type="button" id="panic">Botão do pânico</button>
+      </div>
+      <p class="panic-out" id="panicOut" aria-live="polite">Aperte o botão do pânico para receber a desculpa do dia.</p>
+    </div>
+    <svg class="robot" viewBox="0 0 360 250" role="img" aria-label="Desenho simples do robô Dual Fire, com dois canos de lançamento e para-choque âmbar">
+      <rect class="r-fill" x="86" y="44" width="40" height="92" rx="6" transform="rotate(-16 106 90)"/>
+      <rect class="r-fill" x="234" y="44" width="40" height="92" rx="6" transform="rotate(16 254 90)"/>
+      <circle class="r-acc" cx="98" cy="36" r="9"/>
+      <circle class="r-acc" cx="262" cy="36" r="9"/>
+      <rect class="r-fill" x="118" y="92" width="124" height="72" rx="8"/>
+      <rect class="r-line" x="138" y="108" width="84" height="12" rx="3"/>
+      <circle class="r-line" cx="180" cy="142" r="8"/>
+      <rect class="r-acc" x="44" y="164" width="272" height="42" rx="10"/>
+      <text x="180" y="194" text-anchor="middle" font-size="26">10298</text>
+      <circle class="r-wheel" cx="86" cy="216" r="22"/>
+      <circle class="r-wheel" cx="274" cy="216" r="22"/>
+      <circle class="r-line" cx="86" cy="216" r="6"/>
+      <circle class="r-line" cx="274" cy="216" r="6"/>
+      <text class="r-cap" x="180" y="20" text-anchor="middle" font-size="18">Dual Fire (desenho sem escala)</text>
+    </svg>
+  </div>
+</header>
+
+<main>
+<section id="videos">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label"><span>01</span>Vídeos</p>
+      <h2>Assista. Na tela. Sem sinal.</h2>
+      <p>Quatro televisões da Tevê Luverzenha. As duas primeiras apontam para os vídeos do site oficial, as outras duas aguardam cenas que ninguém devia ter gravado.</p>
+    </div>
+    <div class="grid" id="tvs"></div>
+    <p class="note-small">Cada televisão aceita um arquivo de vídeo do seu aparelho para testar a tela. Isso fica só no seu navegador. Para o vídeo aparecer para a equipe inteira, mande o arquivo para quem cuida do site.</p>
+  </div>
+</section>
+
+<section id="integrantes">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label"><span>02</span>Integrantes</p>
+      <h2>12 integrantes. Um só time. Zero consenso.</h2>
+      <p>Os nomes e as áreas são os do site oficial. As descrições foram inventadas por brincadeira, com carinho, e podem ser contestadas na caixinha. Troque as fotos pelas reais mandando as imagens.</p>
+    </div>
+    <div class="car-bar">
+      <span id="carStatus">Deslize para o lado ou use as setas</span>
+      <div class="car-btns">
+        <button class="btn ghost" type="button" id="prev">Anterior</button>
+        <button class="btn ghost" type="button" id="next">Próximo</button>
+      </div>
+    </div>
+    <div class="roster" id="roster" tabindex="0" aria-label="Integrantes da equipe"></div>
+  </div>
+</section>
+
+<section id="caixinha">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label"><span>03</span>Caixinha de sugestões</p>
+      <h2>O próximo capítulo começa na sua sugestão.</h2>
+      <p>Escreva o que quiser: ideia, reclamação, elogio ou meme. Seu recado vira um post-it no mural ao lado, visível para todo mundo.</p>
+    </div>
+    <div class="box-wrap">
+      <div class="card urna">
+        <div class="slot"><b>Sugestões</b><i></i></div>
+        <form id="form" autocomplete="off">
+          <label for="cat">Tipo de recado
+            <select id="cat">
+              <option value="sugestao">Sugestão</option>
+              <option value="reclamacao">Reclamação</option>
+              <option value="elogio">Elogio</option>
+              <option value="meme">Meme</option>
+            </select>
+          </label>
+          <label for="nome">Seu nome (pode deixar vazio)
+            <input type="text" id="nome" maxlength="30" placeholder="Anônimo, tipo quem mexeu no cabo">
+          </label>
+          <label for="texto">Seu recado
+            <textarea id="texto" maxlength="280" placeholder="Ex.: Quero uma pausa de 40 minutos para o lanche."></textarea>
+            <span class="count" id="count">0 / 280</span>
+          </label>
+          <button class="btn" type="submit" id="send">Enfiar na caixinha</button>
+          <p class="msg" id="msg" aria-live="polite"></p>
+        </form>
+      </div>
+      <div>
+        <div class="list-head"><h3>Mural de recados</h3><span id="total"></span></div>
+        <div id="notes"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#topo"><span>LUVER</span><b>CONTROL</b><em>zenha</em></a>
+    <p>Luverzenha é a versão bem-humorada e nada oficial do site da equipe. Para as informações sérias, visite <a href="https://luvercontrol.com.br" target="_blank" rel="noopener">luvercontrol.com.br</a>.</p>
+    <p>Feito com cola quente, café frio e fita isolante pela equipe Luver Control. Nenhum robô foi ferido.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var MEMBERS = [
+    { n: "Thiago Zierse", a: ["Mentor"], i: "T", c: "var(--accent)", d: "Mentor oficial. Já disse \"confere o cabo\" tantas vezes que virou trilha sonora da oficina.", p: "Descobrir o problema só de olhar a cara do robô." },
+    { n: "Gleyciene", a: ["Marketing", "Gestão"], i: "G", c: "var(--coral)", d: "Transforma qualquer parafuso em post com legenda e hashtag.", p: "Lembrar um prazo que ninguém combinou." },
+    { n: "Yasmin", a: ["Marketing", "Gestão"], i: "Y", c: "var(--mint)", d: "Faz a equipe parecer organizada nas fotos. Nos bastidores, é outra história.", p: "Achar a melhor luz da oficina inteira." },
+    { n: "Ana Luiza", a: ["Marketing", "Gestão"], i: "A", c: "var(--lilac)", d: "Cuida da gestão e da paciência de todo mundo. A segunda acaba primeiro.", p: "Cobrar com educação até o prazo desistir de atrasar." },
+    { n: "Sumaya", a: ["Marketing", "Gestão"], i: "S", c: "var(--accent)", d: "Escreve, divulga e convence. Só ainda não convenceu o robô a obedecer.", p: "Legenda pronta em três segundos." },
+    { n: "Enzo", a: ["Mecânica", "Elétrica"], i: "E", c: "var(--coral)", d: "Metade mecânica, metade elétrica e cem por cento suspeito quando dá curto.", p: "Ouvir um parafuso frouxo a dois metros." },
+    { n: "Thiaguinho", a: ["Mecânica", "Piloto"], i: "T", c: "var(--mint)", d: "Monta o robô e depois pilota. Se bater, já sabe quem montou.", p: "Desviar de tudo, menos do para-choque alheio." },
+    { n: "Luís", a: ["Mecânica", "Elétrica"], i: "L", c: "var(--lilac)", d: "Entende de fio, de peça e do silêncio quando o robô não liga.", p: "Achar o fio solto no escuro." },
+    { n: "Pamela", a: ["Mecânica"], i: "P", c: "var(--accent)", d: "Aperta parafuso com a firmeza de quem não aceita folga, nem do prazo.", p: "Torque perfeito no olhômetro." },
+    { n: "Paloma", a: ["Mecânica"], i: "P", c: "var(--coral)", d: "Resolve na bancada o que o desenho jurou que funcionava.", p: "Medir duas vezes e ainda errar o corte com estilo." },
+    { n: "Yarlla", a: ["Programação", "Piloto"], i: "Y", c: "var(--mint)", d: "Escreve o código e ainda pilota, para provar que a culpa não é dela.", p: "Dizer \"na minha máquina funciona\" com convicção." },
+    { n: "Murillo", a: ["Programação"], i: "M", c: "var(--lilac)", d: "Corrige um bug e cria dois com carinho. O robô agradece a atenção.", p: "Ler erro de compilação como quem lê poesia." }
+  ];
+  var TVS = [
+    { t: "Vídeo da equipe 01", d: "O making of que ninguém pediu, direto do site oficial.", href: "https://luvercontrol.com.br/__l5e/assets-v1/d695cc27-bc51-419d-9b09-410ba5950422/video-equipe-01.mp4" },
+    { t: "Vídeo da equipe 02, sem CapCut", d: "O arquivo se descreve sozinho. Nós só respeitamos.", href: "https://luvercontrol.com.br/__l5e/assets-v1/3ad3615a-74c6-46b3-912d-78ace9313772/video-equipe-02-sem-capcut.mp4" },
+    { t: "Dual Fire em câmera lenta", d: "Em breve. A câmera lenta é para o robô não perceber o erro.", href: "" },
+    { t: "Erros de bancada", d: "Em breve. Uma coletânea do que caiu, rolou e sumiu.", href: "" }
+  ];
+  var EXCUSES = [
+    "Não fui eu, foi o ping.",
+    "O robô estava ótimo ontem. Hoje acordou com opinião própria.",
+    "Eu avisei no grupo. Só não avisei que ia avisar.",
+    "Tenho print provando que a culpa não é minha. Só não sei onde salvei.",
+    "A bateria estava carregando. Em outra galáxia, mas estava.",
+    "Isso já estava assim quando eu cheguei, e eu cheguei atrasada por causa da latência.",
+    "Foi um problema de comunicação. O robô não comunicou.",
+    "A mecânica diz que é o código, o código diz que é a elétrica, e a elétrica foi lanchar."
+  ];
+  var CATS = { sugestao: "Sugestão", reclamacao: "Reclamação", elogio: "Elogio", meme: "Meme" };
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  /* botão do pânico */
+  var panicOut = document.getElementById("panicOut");
+  var lastEx = -1;
+  document.getElementById("panic").addEventListener("click", function () {
+    var k;
+    do { k = Math.floor(Math.random() * EXCUSES.length); } while (k === lastEx);
+    lastEx = k;
+    panicOut.textContent = EXCUSES[k];
+  });
+
+  /* televisões */
+  var tvs = document.getElementById("tvs");
+  TVS.forEach(function (t, idx) {
+    var card = el("article", "card tv");
+    var screen = el("div", "screen");
+    var no = el("div", "nosig", "SEM SINAL");
+    no.appendChild(el("small", null, "Canal " + (idx + 1) + " fora do ar"));
+    screen.appendChild(no);
+    var inputId = "vid" + idx;
+    var input = el("input");
+    input.type = "file"; input.accept = "video/*"; input.id = inputId;
+    var lab = el("label", "btn", "Carregar vídeo");
+    lab.setAttribute("for", inputId);
+    lab.style.display = "inline-block";
+    lab.style.letterSpacing = ".1em";
+    lab.style.color = "var(--accent-ink)";
+    lab.tabIndex = 0;
+    lab.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); } });
+    var current = null;
+    input.addEventListener("change", function () {
+      var f = input.files && input.files[0];
+      if (!f) return;
+      if (current) URL.revokeObjectURL(current);
+      current = URL.createObjectURL(f);
+      screen.textContent = "";
+      var v = document.createElement("video");
+      v.controls = true; v.playsInline = true; v.src = current;
+      screen.appendChild(v);
+    });
+    var row = el("div", "row");
+    row.appendChild(lab);
+    if (t.href) {
+      var a = el("a", "lnk", "Abrir o original");
+      a.href = t.href; a.target = "_blank"; a.rel = "noopener";
+      row.appendChild(a);
+    }
+    card.appendChild(screen);
+    card.appendChild(el("h3", null, t.t));
+    card.appendChild(el("p", null, t.d));
+    card.appendChild(row);
+    card.appendChild(input);
+    tvs.appendChild(card);
+  });
+
+  /* integrantes (carrossel) */
+  var roster = document.getElementById("roster");
+  MEMBERS.forEach(function (m) {
+    var c = el("article", "card member");
+    var av = el("div", "avatar", m.i);
+    av.style.setProperty("--c", m.c);
+    c.appendChild(av);
+    c.appendChild(el("h3", null, m.n));
+    var chips = el("div", "chips");
+    m.a.forEach(function (x) { chips.appendChild(el("span", "chip", x)); });
+    c.appendChild(chips);
+    c.appendChild(el("p", "desc", m.d));
+    var pw = el("p", "power"); pw.appendChild(el("b", null, "Superpoder inútil")); pw.appendChild(document.createTextNode(m.p));
+    c.appendChild(pw);
+    roster.appendChild(c);
+  });
+  function step(dir) {
+    var first = roster.firstElementChild;
+    var w = first ? first.getBoundingClientRect().width + 16 : 300;
+    roster.scrollTo({ left: roster.scrollLeft + dir * w, behavior: reduce ? "auto" : "smooth" });
+  }
+  document.getElementById("prev").addEventListener("click", function () { step(-1); });
+  document.getElementById("next").addEventListener("click", function () { step(1); });
+  roster.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  });
+
+  /* caixinha */
+  var form = document.getElementById("form");
+  var texto = document.getElementById("texto");
+  var count = document.getElementById("count");
+  var msg = document.getElementById("msg");
+  var send = document.getElementById("send");
+  var notesEl = document.getElementById("notes");
+  var totalEl = document.getElementById("total");
+  var db = null, canDelete = false, canWrite = true, items = [], localOnly = false, loaded = false, loadTimer = null;
+
+  texto.addEventListener("input", function () { count.textContent = texto.value.length + " / 280"; });
+
+  function setMsg(t, err) { msg.textContent = t; msg.className = "msg" + (err ? " err" : ""); }
+
+  function render() {
+    notesEl.textContent = "";
+    totalEl.textContent = items.length ? items.length + (items.length === 1 ? " recado" : " recados") : "";
+    if (!items.length) {
+      notesEl.appendChild(el("div", "empty", loaded || localOnly ? "A caixinha está vazia e meio sozinha. Seja a primeira pessoa a deixar um recado." : "Abrindo a caixinha..."));
+      return;
+    }
+    var grid = el("div", "notes");
+    items.forEach(function (it) {
+      var p = el("article", "postit c-" + (CATS[it.categoria] ? it.categoria : "sugestao"));
+      p.appendChild(el("p", "cat", CATS[it.categoria] || "Sugestão"));
+      p.appendChild(el("p", "body", it.texto));
+      var by = el("div", "by");
+      var d = it.criadoEm ? new Date(it.criadoEm).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" }) : "";
+      by.appendChild(el("span", null, (it.nome || "Anônimo") + (d ? " · " + d : "")));
+      if (canDelete && it.id) {
+        var b = el("button", "del", "Apagar");
+        b.type = "button";
+        b.addEventListener("click", function () {
+          if (db) db.collection("sugestoes").doc(it.id).delete().catch(function () { setMsg("Não deu para apagar agora. Tente de novo.", true); });
+        });
+        by.appendChild(b);
+      }
+      p.appendChild(by);
+      grid.appendChild(p);
+    });
+    notesEl.appendChild(grid);
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var t = texto.value.trim();
+    if (t.length < 3) { setMsg("Escreva pelo menos algumas palavras antes de enfiar na caixinha.", true); return; }
+    var rec = {
+      texto: t.slice(0, 280),
+      nome: document.getElementById("nome").value.trim().slice(0, 30),
+      categoria: document.getElementById("cat").value,
+      criadoEm: Date.now()
+    };
+    if (!db || !canWrite) {
+      items.unshift(rec); render();
+      texto.value = ""; count.textContent = "0 / 280";
+      setMsg(localOnly ? "Guardado só neste aparelho, a caixinha compartilhada não abriu." : "Guardado só neste aparelho. Para recados da equipe, peça acesso de colaborador.", false);
+      return;
+    }
+    send.disabled = true; setMsg("Enfiando...", false);
+    db.collection("sugestoes").add(rec).then(function () {
+      texto.value = ""; count.textContent = "0 / 280";
+      setMsg("Recado enfiado. A equipe agradece (ou finge que sim).", false);
+    }).catch(function (e) {
+      if (e && e.code === "quota_exceeded") setMsg("A caixinha lotou. Peça para alguém apagar recados antigos.", true);
+      else if (e && e.code === "invalid_argument") { canWrite = false; setMsg("Seu acesso só permite ler a caixinha. Peça acesso de colaborador ao dono da página.", true); }
+      else setMsg("Não deu para enviar agora. Tente de novo em instantes.", true);
+    }).then(function () { send.disabled = false; });
+  });
+
+  render();
+
+  function startDb() {
+    loadTimer = setTimeout(function () {
+      if (!loaded) { totalEl.textContent = "Demorando para abrir a caixinha"; }
+    }, 10000);
+    db.collection("sugestoes").orderBy("criadoEm", "desc").limit(60).onSnapshot(function (snap) {
+      if (!snap.metadata.fromCache) { loaded = true; clearTimeout(loadTimer); }
+      items = snap.docs.map(function (d) { var x = d.data() || {}; return { id: d.id, texto: String(x.texto || ""), nome: String(x.nome || ""), categoria: String(x.categoria || "sugestao"), criadoEm: Number(x.criadoEm) || 0 }; });
+      render();
+    }, function () {
+      clearTimeout(loadTimer);
+      localOnly = true; db = null; items = []; render();
+      setMsg("A caixinha compartilhada não abriu. Os recados ficam só neste aparelho.", true);
+    });
+  }
+
+  var cl = window.claude;
+  if (cl && cl.use) {
+    Promise.all([
+      cl.use("db").catch(function () { return null; }),
+      cl.use("user").catch(function () { return null; })
+    ]).then(function (r) {
+      db = r[0];
+      var user = r[1];
+      var tasks = [];
+      if (user) {
+        if (user.canEdit) tasks.push(Promise.resolve(user.canEdit()).then(function (v) { canDelete = !!v; }).catch(function () {}));
+        if (user.can) tasks.push(Promise.resolve(user.can("data.write")).then(function (v) { if (v === false) canWrite = false; }).catch(function () {}));
+      }
+      return Promise.all(tasks);
+    }).then(function () {
+      if (db) startDb();
+      else { localOnly = true; render(); }
+    });
+  } else {
+    localOnly = true; render();
+  }
+})();
+</script>
+
+</body></html>
